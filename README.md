@@ -1,139 +1,43 @@
-# Retro Protocol Plugins
+# Pidgin-OSCAR
 
-> **This copy:** only the OSCAR plugins (ICQ and AIM) are kept, changed to work
-> with today's ICQ revival servers - KICQ (kicq.ru), MandarinIM and
-> Jimm.Online - chosen per account under *Network* on the Advanced tab.
-> Changes from upstream:
->
-> - Network presets with the right hosts, ports and file-transfer proxy;
->   MD5 (BUCP) login by default instead of clientLogin; TLS only where the
->   network offers it (Jimm.Online, port 5193), with the BOS certificate
->   checked against the login host instead of `bos.oscar.aol.com`.
-> - FLAP frames are no longer split over two TCP writes when the output
->   ring buffer wraps; kicq.ru dropped the session right after sign-on.
-> - Old ICQ offline-message request (meta 0x003C/0x0041/0x0042/0x003E),
->   the only one kicq.ru answers; 04/10 follows as before.
-> - Optional XOR password login ("Old ICQ (XOR)") for older servers.
-> - Signing in no longer deletes the avatar stored on the server when no
->   icon is set in Pidgin.
-> - `accountnames/`: a separate Pidgin plugin, "Account Names", for every
->   protocol: shows the account after each contact's name and adds the
->   *Buddies > Sort Buddies > By account* order (contacts of each account
->   together inside every group). Pidgin 2 has no hook for real per-account
->   sections, so groups themselves stay as they are.
->
-> Windows build without meson: `sh build-win32.sh` (Git Bash, 32-bit mingw
-> GCC, default `D:/QtSDK/mingw/bin`); the result is a copy-over folder in
-> `build-win32/portable`.
+[Русская версия](README.ru.md)
 
-This repository contains all of the proprietary protocol plugins that were
-ever included in Gaim/Pidgin.
+ICQ and AIM (OSCAR) plugin for Pidgin 2.x on Windows, made to work with
+today's ICQ servers: **KICQ** (kicq.ru), **MandarinIM** and **Jimm.Online**.
+Based on the OSCAR code from [pidgin/retro-prpl](https://github.com/pidgin/retro-prpl).
 
-There are many goals of this repository including being able to use any of
-them with modern versions of Pidgin 2. We are unlikely to ever port these to
-Purple 3 but if someone wants to do that, they can feel free assuming they
-follow the licenses.
+![Screenshot](Screenshots/Pidgin_OSCAR_ICQ_AIM_Plugin.png)
 
-Most of these protocols have little if any documentation to how they work. By
-preserving them in this repository it is much easier for people to study them.
+## Features
 
-Also there has been a lot of interest in creating clones of old chat networks.
-Projects like [Open OSCAR Server](https://github.com/mk6i/open-oscar-server),
-[escargot](https://escargot.chat/), and [NINA](https://nina.chat/) all do this
-to different extents.
+- Choose the server under *Network* on the account's Advanced tab:
+  KICQ, MandarinIM, Jimm.Online or Custom.
+- MD5 login by default, optional old XOR login, TLS on Jimm.Online.
+- Offline messages on KICQ.
+- **Account Names** (`accountnames.dll`): shows the account next to each
+  contact's name and adds *Buddies > Sort Buddies > By account*.
+  Works for every protocol.
 
-## Why now?
+## Install
 
-Many people have asked us about bringing back our old protocols so that they
-can use Pidgin on these networks. Initially we rejected this idea as this code
-hasn't been maintained in years and may potentially have security issues.
+This plugin was developed for Portable version of Pidgin.
+If it does not work for standard version, install Portable Apps
+https://portableapps.com/ and install Pidgin within Portable apps. Then copy
+plugin files into corresponding folders inside Portable Pidgin folder.
 
-However, we realized that if we don't support these protocol plugins others
-may do so and when people need support they'll most likely look to us. While
-this should be fine, it could take a while to figure out exactly what's going
-on, especially if there are multiple versions out there.
+1. Quit Pidgin.
+2. Copy the contents of `build-win32/portable` into the Pidgin program folder
+   (for Pidgin Portable: `PidginPortable\App\Pidgin`):
+   - `plugins\libicq.dll`, `plugins\libaim.dll`, `plugins\accountnames.dll`
+   - `pixmaps\pidgin\...` (protocol icons and emblems)
+3. Start Pidgin, add an ICQ account and pick the *Network* on the Advanced tab.
+4. For Account Names: *Tools > Plugins*, enable "Account Names".
 
-To avoid all of this, we decided we would get everything setup in a fashion
-that is low maintenance for us but makes it easy for people to contribute in
-a way that everyone can win.
+## Build
 
-## A few things to think about when using the retro protocol plugins
+`sh build-win32.sh` in Git Bash, with 32-bit mingw GCC 4.4
+(default `D:/QtSDK/mingw/bin`). The result goes to `build-win32/portable`.
 
-When it comes to the clone networks, the protocols may be the same ones used
-years ago but these are not the same networks. Your friends from way back when
-are not on these networks as these are completely separate implementations and
-your data on the official networks was lost when they shut them down.
+## License
 
-Likewise, you are unlikely to be able to hold the operators of these networks
-accountable unless you personally know them. This means you should be very
-careful about what you share on these networks as they can see everything that
-is happening on them including the messages you send.
-
-# Discussion
-
-A discussion forum is available on the [Instant Messaging Freedom
-Discourse](https://discourse.imfreedom.org/t/about-the-retro-prpl-category/308).
-
-# Installing
-
-We are currently in the process of getting builds together but right now only
-have a handful of packages available.
-
-## Windows
-
-You can find the latest installer on the [latest
-releases](https://github.com/pidgin/retro-prpl/releases/latest) page. It is
-named `retro-prpl-<VERSION>.exe`. Downloading and running this will guide you
-through the installation process. Note you must already have Pidgin installed.
-
-## Arch Linux
-
-[Marius Orcsik](https://marius.federated.id/) put together an [AUR
-package](https://aur.archlinux.org/packages/retro-prpl-git).
-
-## Everything Else
-
-For everything else you will have to build it yourself.
-
-retro-prpl uses [The Meson Build system](https://mesonbuild.com/) as a build
-system.
-
-It is a pretty simple, but before building you're going to need some
-dependencies.
-
-| Package | Debian | Fedora | macOS (brew) |
-| ------- | ------ | ------ | ------------ |
-| gettext | gettext | gettext | gettext |
-| libpurple | libpurple-dev | libpurple-devel | pidgin |
-| libgadu[^1] | libgadu-dev | libgadu-devel | libgadu |
-| libmeanwhile[^2] | libmeanwhile-dev | meanwhile-devel | *not available* |
-| meson | meson | meson | meson |
-| ninja | ninja-build | ninja-build | ninja |
-
-We do not call out a C compiler to use, but we do test with GCC and Clang.
-
-By default everything will be installed into the expected paths from your
-libpurple install which can be messy if you're using a system package. You can
-change this by passing `-Duse-purple-prefix=false` to `meson setup`.
-
-There are also options to enable or disable any protocol provided. You can see
-the full list of these and all other configuration settings by running
-`meson configure` in the root of the source directory.
-
-Once you have all your dependencies and options figured out, the build is just
-like any other Meson project.
-
-```
-meson setup build
-cd build
-ninja
-ninja install
-```
-
-If you have Pidgin or another libpurple client running, you'll need to restart
-it for the plugins to get loaded.
-
-[^1]: retro-prpl carries an internal version of this which will be used if a
-system-wide version is not found.
-[^2]: This is an optional dependency that will just disable the feature if it
-is not available.
+GPL v2 or later, see [COPYING](COPYING).
