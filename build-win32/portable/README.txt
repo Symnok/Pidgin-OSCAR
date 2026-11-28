@@ -1,4 +1,4 @@
-retro-prpl ICQ/AIM for modern ICQ servers - 2026-11-28-kicq1
+retro-prpl ICQ/AIM for modern ICQ servers - 2026-11-28-kicq2
 =====================================================
 
 For Pidgin 2.14 on Windows (32-bit). No installer: copy the "plugins" and
@@ -8,6 +8,7 @@ so nothing of Pidgin's own is replaced.
 
 Files:
   plugins\libicq.dll, plugins\libaim.dll
+  plugins\accountnames.dll  (optional, see "Account Names" below)
   pixmaps\pidgin\protocols\16|22|48\icq.png, aim.png
   pixmaps\pidgin\emblems\16\oscar-*.png (6 files)
 
@@ -24,5 +25,16 @@ is there for old servers that do not know MD5.
 Only bytes 0x01-0x7F survive kicq.ru's offline store: messages to an OFFLINE
 KICQ contact that contain Cyrillic arrive empty (a server limit). Messages to
 online contacts are fine in any language.
+
+Account Names (accountnames.dll) - works with every account, not only ICQ:
+  Enable it in Tools > Plugins > "Account Names". It then
+  - shows the account after each contact's name, e.g. "MegafonUL  . Mandarin-25751"
+    (the account's Local alias if you set one in Accounts > Modify, else
+    network-login: KICQ-2053071, Mandarin-25751, XMPP-you@jabber.ru);
+  - adds Buddies > Sort Buddies > "By account": inside every group the
+    contacts of each account stay together, in the order of the Accounts
+    window (drag accounts there to reorder).
+  Its Configure button can switch the label off or show it only when more
+  than one account is enabled. Nothing is changed on the servers.
 
 To remove: delete the files listed above.

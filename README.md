@@ -16,6 +16,11 @@
 > - Optional XOR password login ("Old ICQ (XOR)") for older servers.
 > - Signing in no longer deletes the avatar stored on the server when no
 >   icon is set in Pidgin.
+> - `accountnames/`: a separate Pidgin plugin, "Account Names", for every
+>   protocol: shows the account after each contact's name and adds the
+>   *Buddies > Sort Buddies > By account* order (contacts of each account
+>   together inside every group). Pidgin 2 has no hook for real per-account
+>   sections, so groups themselves stay as they are.
 >
 > Windows build without meson: `sh build-win32.sh` (Git Bash, 32-bit mingw
 > GCC, default `D:/QtSDK/mingw/bin`); the result is a copy-over folder in
