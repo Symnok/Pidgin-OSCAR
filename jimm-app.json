@@ -1,0 +1,29 @@
+{
+    "$schema": "https://jimm.online/store/manifest.schema.json",
+    "schema": 1,
+    "id": "pidginportable-icq-oscar",
+    "name": "Pidgin Portable with ICQ Plugin",
+    "summary": "ICQ/OSCAR совместимый IM клиент",
+    "description": "Версия Pidgin Portable 2.14.14 с OSCAR/OCQ плагином и файлы сампго плагина, которые могут быть использованы и в обычном Pidgin-e \n",
+    "icon": "https://raw.githubusercontent.com/Symnok/Pidgin-OSCAR/main/pidgin.png",
+    "screenshots": [
+         "https://raw.githubusercontent.com/Symnok/Pidgin-OSCAR/main/Screenshots/Pidgin_OSCAR_ICQ_AIM_Plugin.png"
+    ],
+    "category": "client",
+    "license": "freeware",
+    "developer": {
+        "name": "Symnok",
+        "url": "https://github.com/symnok"
+    },
+    "homepage": "https://github.com/symnok",
+    "platforms": [
+        {
+            "os": "windows",
+            "min_version": "10",
+            "source": {
+                "type": "github",
+                "repo": "symnok/qipim"
+            } 
+        }
+    ]
+}
