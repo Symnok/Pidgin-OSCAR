@@ -22,7 +22,7 @@
             "min_version": "10",
             "source": {
                 "type": "github",
-                "repo": "symnok/qipim"
+                "repo": "symnok/Pidgin-OSCAR"
             } 
         }
     ]
